@@ -4,12 +4,12 @@
 
 Bài tập lớn môn Lập trình Web cơ bản • Nhóm 3 sinh viên
 
-| Mục | Nội dung |
-|---|---|
-| Công nghệ | HTML5, CSS3, JavaScript (ES6+), Firebase Auth & Firestore |
-| Quy mô | 9 trang web hoàn chỉnh (3 trang / thành viên) |
-| Nguyên tắc cân bằng | Mỗi người nhận đúng 1 Khó • 1 Vừa • 1 Dễ |
-| Chuẩn chấm điểm | Responsive `>= 1024px` và `<= 480px`, dùng chung CSS & Config |
+| Mục                 | Nội dung                                                      |
+| ------------------- | ------------------------------------------------------------- |
+| Công nghệ           | HTML5, CSS3, JavaScript (ES6+), Firebase Auth & Firestore     |
+| Quy mô              | 9 trang web hoàn chỉnh (3 trang / thành viên)                 |
+| Nguyên tắc cân bằng | Mỗi người nhận đúng 1 Khó • 1 Vừa • 1 Dễ                      |
+| Chuẩn chấm điểm     | Responsive `>= 1024px` và `<= 480px`, dùng chung CSS & Config |
 
 ## Mục lục
 
@@ -23,22 +23,22 @@ Bài tập lớn môn Lập trình Web cơ bản • Nhóm 3 sinh viên
 
 Mỗi thành viên phụ trách trọn vẹn **3 trang web (1 Khó + 1 Trung bình + 1 Dễ)** kèm **1 nhiệm vụ nền tảng dùng chung**, để khối lượng code JavaScript và thao tác Firestore đồng đều giữa cả 3 người.
 
-| Thành viên | Họ tên & MSSV | Trang Khó | Trang Trung bình | Trang Dễ | Phần việc chung |
-|---|---|---|---|---|---|
-| **TV1** (Khám phá & UI) | _(tự điền)_ | `links.html` (Tìm kiếm & Lọc) | `favorites.html` (Tủ link đã ghim) | `index.html` (Trang chủ) | Viết `css/global.css`, Navbar & Footer chung |
-| **TV2** (Tương tác & User) | _(tự điền)_ | `link-detail.html` (Chi tiết & Bình luận) | `profile.html` (Hồ sơ & Thống kê) | `register.html` (Đăng ký) | Cấu hình Security Rules & nhập 10–12 link mẫu |
-| **TV3** (CRUD & Auth) | _(tự điền)_ | `link-form.html` (Form Thêm / Sửa) | `my-links.html` (Quản lý link cá nhân) | `login.html` (Đăng nhập) | Tạo `js/firebase-config.js` & trạng thái Auth |
+| Thành viên                 | Họ tên & MSSV     | Trang Khó                                 | Trang Trung bình                       | Trang Dễ                  | Phần việc chung                               |
+| -------------------------- | ----------------- | ----------------------------------------- | -------------------------------------- | ------------------------- | --------------------------------------------- |
+| **TV1** (Khám phá & UI)    | _(tự điền)_       | `links.html` (Tìm kiếm & Lọc)             | `favorites.html` (Tủ link đã ghim)     | `index.html` (Trang chủ)  | Viết `css/global.css`, Navbar & Footer chung  |
+| **TV2** (Tương tác & User) | _(tự điền)_       | `link-detail.html` (Chi tiết & Bình luận) | `profile.html` (Hồ sơ & Thống kê)      | `register.html` (Đăng ký) | Cấu hình Security Rules & nhập 10–12 link mẫu |
+| **TV3** (CRUD & Auth)      | _(Trần Đức Minh)_ | `link-form.html` (Form Thêm / Sửa)        | `my-links.html` (Quản lý link cá nhân) | `login.html` (Đăng nhập)  | Tạo `js/firebase-config.js` & trạng thái Auth |
 
 ## 2. Quy ước dữ liệu Firestore
 
 Cả nhóm thống nhất dùng đúng tên collection và tên trường dưới đây.
 
-| Collection | ID bản ghi | Các trường (fields) |
-|---|---|---|
-| `users` | Trùng `uid` của Firebase Auth | `fullName`, `email`, `studentClass` (VD: `'67HTTT1'`), `major`, `createdAt` |
-| `links` | Tự động (`addDoc`) | `title`, `url`, `category`, `resourceType`, `description`, `userId`, `authorName`, `createdAt` |
-| `favorites` | `${userId}_${linkId}` | `userId`, `linkId`, `title`, `url`, `category`, `resourceType`, `savedAt` |
-| `comments` | Tự động (`addDoc`) | `linkId`, `userId`, `authorName`, `content`, `createdAt` |
+| Collection  | ID bản ghi                    | Các trường (fields)                                                                            |
+| ----------- | ----------------------------- | ---------------------------------------------------------------------------------------------- |
+| `users`     | Trùng `uid` của Firebase Auth | `fullName`, `email`, `studentClass` (VD: `'67HTTT1'`), `major`, `createdAt`                    |
+| `links`     | Tự động (`addDoc`)            | `title`, `url`, `category`, `resourceType`, `description`, `userId`, `authorName`, `createdAt` |
+| `favorites` | `${userId}_${linkId}`         | `userId`, `linkId`, `title`, `url`, `category`, `resourceType`, `savedAt`                      |
+| `comments`  | Tự động (`addDoc`)            | `linkId`, `userId`, `authorName`, `content`, `createdAt`                                       |
 
 - **`category`:** `'Lập trình Web'`, `'Cơ sở dữ liệu'`, `'Mạng máy tính'`, `'Cấu trúc dữ liệu'`, `'Công cụ & Git'`
 - **`resourceType`:** `'Video'`, `'PDF / Slide'`, `'GitHub'`, `'Bài viết'`
@@ -163,11 +163,11 @@ Cả nhóm thống nhất dùng đúng tên collection và tên trường dướ
 
 Phần trên xếp từ **Khó → Dễ** để thấy trọng số từng trang. Khi code thực tế, cả 3 thành viên nên làm ngược lại, **Dễ → Trung bình → Khó**, để có sẵn khung CSS, cấu hình Firebase và dữ liệu mẫu ngay từ ngày thứ 2.
 
-| Giai đoạn | Công việc đồng thời | Mốc kiểm tra |
-|---|---|---|
-| **1.** Nền tảng & Trang Dễ (2 ngày đầu) | **TV3:** `js/firebase-config.js` + `login.html`<br>**TV1:** `css/global.css` (Navbar/Footer) + `index.html`<br>**TV2:** `register.html` + nhập 10–12 bản ghi mẫu vào `links` | Có sẵn khung giao diện, tài khoản đăng nhập thật và dữ liệu mẫu trên Firestore |
-| **2.** Trang Trung bình (3–4 ngày giữa) | **TV1:** `favorites.html`<br>**TV2:** `profile.html`<br>**TV3:** `my-links.html` | Hoàn thiện luồng cá nhân hóa theo `currentUser.uid` |
-| **3.** Trang Khó & Ghép luồng (4–5 ngày cuối) | **TV1:** bộ lọc kết hợp trên `links.html`<br>**TV2:** Ghim & Bình luận trên `link-detail.html`<br>**TV3:** 2 chế độ Thêm/Sửa trên `link-form.html` | Nối thông suốt 9 trang; kiểm thử chéo Desktop (`>= 1024px`) và Mobile (`<= 480px`) |
+| Giai đoạn                                     | Công việc đồng thời                                                                                                                                                          | Mốc kiểm tra                                                                       |
+| --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| **1.** Nền tảng & Trang Dễ (2 ngày đầu)       | **TV3:** `js/firebase-config.js` + `login.html`<br>**TV1:** `css/global.css` (Navbar/Footer) + `index.html`<br>**TV2:** `register.html` + nhập 10–12 bản ghi mẫu vào `links` | Có sẵn khung giao diện, tài khoản đăng nhập thật và dữ liệu mẫu trên Firestore     |
+| **2.** Trang Trung bình (3–4 ngày giữa)       | **TV1:** `favorites.html`<br>**TV2:** `profile.html`<br>**TV3:** `my-links.html`                                                                                             | Hoàn thiện luồng cá nhân hóa theo `currentUser.uid`                                |
+| **3.** Trang Khó & Ghép luồng (4–5 ngày cuối) | **TV1:** bộ lọc kết hợp trên `links.html`<br>**TV2:** Ghim & Bình luận trên `link-detail.html`<br>**TV3:** 2 chế độ Thêm/Sửa trên `link-form.html`                           | Nối thông suốt 9 trang; kiểm thử chéo Desktop (`>= 1024px`) và Mobile (`<= 480px`) |
 
 ## 5. Checklist trước khi nộp
 
