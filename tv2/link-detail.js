@@ -1,4 +1,4 @@
-import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
 import {
   addDoc,
   collection,
@@ -10,7 +10,7 @@ import {
   serverTimestamp,
   setDoc,
   where
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 import { auth, db } from "../js/firebase-config.js";
 
 const loadingState = document.getElementById("loadingState");
@@ -47,37 +47,15 @@ let currentLink = null;
 let isPinned = false;
 let totalComments = 0;
 
-function formatDate(value) {
+function toDateObj(value) {
   if (!value) {
-    return "Chưa rõ";
+    return null;
   }
   const date = typeof value.toDate === "function" ? value.toDate() : new Date(value);
   if (isNaN(date.getTime())) {
-    return "Chưa rõ";
+    return null;
   }
-  return date.toLocaleDateString("vi-VN");
-}
-
-function formatDateTime(value) {
-  if (!value) {
-    return "Vừa xong";
-  }
-  const date = typeof value.toDate === "function" ? value.toDate() : new Date(value);
-  if (isNaN(date.getTime())) {
-    return "Vừa xong";
-  }
-  return date.toLocaleString("vi-VN");
-}
-
-function getTime(value) {
-  if (!value) {
-    return 0;
-  }
-  const date = typeof value.toDate === "function" ? value.toDate() : new Date(value);
-  if (isNaN(date.getTime())) {
-    return 0;
-  }
-  return date.getTime();
+  return date;
 }
 
 function isValidUrl(urlText) {
@@ -95,7 +73,7 @@ function updatePinButton() {
     pinBtn.classList.remove("btn-outline-secondary");
     pinBtn.classList.add("btn-warning");
   } else {
-    pinBtn.textContent = "Ghim tài liệu";
+    pinBtn.textContent = "Ghim";
     pinBtn.classList.remove("btn-warning");
     pinBtn.classList.add("btn-outline-secondary");
   }
@@ -114,46 +92,19 @@ function createCommentElement(comment) {
 
   const time = document.createElement("span");
   time.className = "small text-secondary";
-  time.textContent = formatDateTime(comment.createdAt);
+  const d = toDateObj(comment.createdAt);
+  time.textContent = d ? d.toLocaleString("vi-VN") : "Vừa xong";
 
   header.appendChild(author);
   header.appendChild(time);
 
   const body = document.createElement("p");
-  body.className = "mb-0 text-break";
-  body.style.whiteSpace = "pre-line";
+  body.className = "mb-0 text-break text-pre";
   body.textContent = comment.content || "";
 
   item.appendChild(header);
   item.appendChild(body);
   return item;
-}
-
-async function checkPinStatus() {
-  if (!currentUser || linkId === "") {
-    return;
-  }
-  try {
-    const favId = currentUser.uid + "_" + linkId;
-    const favSnap = await getDoc(doc(db, "favorites", favId));
-    isPinned = favSnap.exists();
-    updatePinButton();
-  } catch (err) {
-    pinMessage.textContent = "Không thể kiểm tra trạng thái ghim.";
-    pinMessage.classList.remove("d-none");
-  }
-}
-
-async function loadAuthorName(user) {
-  currentAuthorName = user.email || "Thành viên";
-  try {
-    const userSnap = await getDoc(doc(db, "users", user.uid));
-    if (userSnap.exists() && userSnap.data().fullName) {
-      currentAuthorName = userSnap.data().fullName;
-    }
-  } catch (err) {
-    currentAuthorName = user.email || "Thành viên";
-  }
 }
 
 async function loadDetailAndComments() {
@@ -178,7 +129,9 @@ async function loadDetailAndComments() {
     typeBadge.textContent = currentLink.resourceType || "Khác";
     linkTitle.textContent = currentLink.title || "Không có tiêu đề";
     authorNameEl.textContent = currentLink.authorName || "Ẩn danh";
-    createdDateEl.textContent = formatDate(currentLink.createdAt);
+
+    const createdDate = toDateObj(currentLink.createdAt);
+    createdDateEl.textContent = createdDate ? createdDate.toLocaleDateString("vi-VN") : "Chưa rõ";
     linkDescription.textContent = currentLink.description || "Chưa có mô tả chi tiết.";
 
     if (isValidUrl(currentLink.url)) {
@@ -191,15 +144,17 @@ async function loadDetailAndComments() {
     loadingState.classList.add("d-none");
     detailContent.classList.remove("d-none");
 
-    const commentsQuery = query(collection(db, "comments"), where("linkId", "==", linkId));
-    const commentsSnap = await getDocs(commentsQuery);
+    const q = query(collection(db, "comments"), where("linkId", "==", linkId));
+    const commentsSnap = await getDocs(q);
 
     const comments = [];
     for (const d of commentsSnap.docs) {
       comments.push(d.data());
     }
     comments.sort(function (a, b) {
-      return getTime(b.createdAt) - getTime(a.createdAt);
+      const da = toDateObj(a.createdAt);
+      const dbTime = toDateObj(b.createdAt);
+      return (dbTime ? dbTime.getTime() : 0) - (da ? da.getTime() : 0);
     });
 
     commentList.textContent = "";
@@ -224,18 +179,39 @@ async function loadDetailAndComments() {
 onAuthStateChanged(auth, async function (user) {
   currentUser = user;
 
-  if (user) {
-    commentLoginNotice.classList.add("d-none");
-    commentForm.classList.remove("d-none");
-    pinMessage.classList.add("d-none");
-
-    await loadAuthorName(user);
-    await checkPinStatus();
-  } else {
+  if (!user) {
     commentLoginNotice.classList.remove("d-none");
     commentForm.classList.add("d-none");
     isPinned = false;
     updatePinButton();
+    return;
+  }
+
+  commentLoginNotice.classList.add("d-none");
+  commentForm.classList.remove("d-none");
+  pinMessage.classList.add("d-none");
+
+  currentAuthorName = user.email || "Thành viên";
+  try {
+    const userSnap = await getDoc(doc(db, "users", user.uid));
+    if (userSnap.exists() && userSnap.data().fullName) {
+      currentAuthorName = userSnap.data().fullName;
+    }
+  } catch (err) {
+    currentAuthorName = user.email || "Thành viên";
+  }
+
+  if (linkId === "") {
+    return;
+  }
+
+  try {
+    const favSnap = await getDoc(doc(db, "favorites", user.uid + "_" + linkId));
+    isPinned = favSnap.exists();
+    updatePinButton();
+  } catch (err) {
+    pinMessage.textContent = "Không thể kiểm tra trạng thái ghim.";
+    pinMessage.classList.remove("d-none");
   }
 });
 
@@ -252,8 +228,7 @@ pinBtn.addEventListener("click", async function () {
   }
 
   pinBtn.disabled = true;
-  const favId = currentUser.uid + "_" + linkId;
-  const favRef = doc(db, "favorites", favId);
+  const favRef = doc(db, "favorites", currentUser.uid + "_" + linkId);
 
   try {
     if (isPinned) {
