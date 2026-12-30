@@ -11,7 +11,7 @@
 <body data-goc="../">
     <div id="navbar"></div>
 
-    <main class="container py-4" style="max-width: 900px">
+    <main class="container py-4 detail-main">
         <div id="loadingState" class="text-center py-5">
             <div class="spinner-border text-primary"></div>
             <p class="mt-2 text-secondary mb-0">Đang tải tài liệu...</p>
@@ -21,7 +21,7 @@
             <h2 class="h4 mb-2">Không tìm thấy tài liệu</h2>
             <p class="text-secondary mb-4">Đường dẫn không hợp lệ hoặc tài liệu đã bị xóa.</p>
             <div>
-                <a href="../tv1/links.html" class="btn btn-primary">Quay lại kho tài liệu</a>
+                <a href="../tv1/links.html" class="btn btn-chinh">Quay lại kho tài liệu</a>
             </div>
         </div>
 
@@ -31,7 +31,7 @@
 
         <div id="detailContent" class="d-none">
             <div class="mb-3">
-                <a href="../tv1/links.html" class="btn btn-sm btn-outline-secondary">Quay lại danh sách</a>
+                <a href="../tv1/links.html" class="btn btn-sm btn-outline-secondary">Quay lại kho tài liệu</a>
             </div>
 
             <article class="card shadow-sm p-4 mb-4">
@@ -40,28 +40,18 @@
                     <span id="typeBadge" class="badge bg-secondary"></span>
                 </div>
 
-                <h2 id="linkTitle" class="h3 mb-3 text-break"></h2>
+                <h2 id="linkTitle" class="h4 mb-3 text-break"></h2>
 
                 <div class="d-flex flex-wrap gap-3 text-secondary small mb-3">
                     <span>Người đóng góp: <strong id="authorName" class="text-dark"></strong></span>
                     <span>Ngày đăng: <strong id="createdDate" class="text-dark"></strong></span>
                 </div>
 
-                <p id="linkDescription" class="mb-4 text-break" style="white-space: pre-line"></p>
+                <p id="linkDescription" class="mb-4 text-break text-pre"></p>
 
-                <div class="d-flex flex-wrap gap-2 align-items-center">
-                    <a
-                        id="openLinkBtn"
-                        href="../tv1/links.html"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="btn btn-primary"
-                    >
-                        Mở tài liệu gốc
-                    </a>
-                    <button type="button" id="pinBtn" class="btn btn-outline-secondary">
-                        Ghim tài liệu
-                    </button>
+                <div class="d-flex flex-wrap gap-2">
+                    <a id="openLinkBtn" href="../tv1/links.html" target="_blank" rel="noopener noreferrer" class="btn btn-chinh">Mở tài liệu gốc</a>
+                    <button type="button" id="pinBtn" class="btn btn-outline-secondary">Ghim</button>
                 </div>
                 <p id="pinMessage" class="small text-danger mt-2 mb-0 d-none"></p>
             </article>
@@ -74,24 +64,12 @@
                 </div>
 
                 <form id="comment-form" class="mb-4 d-none" novalidate>
-                    <div class="mb-2">
-                        <textarea
-                            id="commentInput"
-                            class="form-control"
-                            rows="3"
-                            placeholder="Chia sẻ nhận xét hoặc câu hỏi về tài liệu này..."
-                            required
-                        ></textarea>
-                    </div>
+                    <textarea id="commentInput" class="form-control mb-2" rows="3" placeholder="Nhập bình luận về tài liệu..." required></textarea>
                     <p id="commentError" class="text-danger small mb-2"></p>
-                    <button type="submit" id="commentSubmitBtn" class="btn btn-primary btn-sm">
-                        Gửi bình luận
-                    </button>
+                    <button type="submit" id="commentSubmitBtn" class="btn btn-chinh btn-sm">Gửi bình luận</button>
                 </form>
 
-                <p id="noCommentText" class="text-secondary small mb-0">
-                    Chưa có bình luận nào. Hãy là người đầu tiên bình luận!
-                </p>
+                <p id="noCommentText" class="text-secondary small mb-0">Chưa có bình luận nào. Hãy là người đầu tiên bình luận!</p>
                 <div id="commentList" class="d-flex flex-column gap-3"></div>
             </section>
         </div>
