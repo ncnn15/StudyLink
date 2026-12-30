@@ -12,13 +12,50 @@
     <div id="navbar"></div>
 
     <main class="container py-4">
-        <h2>Đăng ký</h2>
-        <!-- Thành viên 2 làm:
-        - Kiểm tra họ tên, email, mật khẩu >= 6 ký tự, nhập lại trùng khớp
-        - createUserWithEmailAndPassword
-        - setDoc users/{uid}: fullName, email, studentClass, createdAt rồi sang ../index.html
-        - Ngoài trang: viết Security Rules và nhập 10-12 link mẫu
-        -->
+        <div class="d-flex justify-content-center">
+            <form id="register-form" class="card shadow-sm w-100 p-4" style="max-width: 460px" novalidate>
+                <h2 class="h3 text-center mb-4">Đăng ký tài khoản</h2>
+
+                <div class="mb-3">
+                    <label for="fullName" class="form-label">Họ và tên</label>
+                    <input type="text" id="fullName" class="form-control" placeholder="Nguyễn Văn A" required>
+                </div>
+
+                <div class="row g-2 mb-3">
+                    <div class="col-12 col-sm-5">
+                        <label for="studentClass" class="form-label">Lớp</label>
+                        <input type="text" id="studentClass" class="form-control" placeholder="67HTTT1">
+                    </div>
+                    <div class="col-12 col-sm-7">
+                        <label for="major" class="form-label">Chuyên ngành</label>
+                        <input type="text" id="major" class="form-control" placeholder="Hệ thống thông tin">
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label for="email" class="form-label">Email</label>
+                    <input type="email" id="email" class="form-control" placeholder="sinhvien@example.com" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="password" class="form-label">Mật khẩu</label>
+                    <input type="password" id="password" class="form-control" placeholder="Tối thiểu 6 ký tự" required>
+                </div>
+
+                <div class="mb-3">
+                    <label for="confirmPassword" class="form-label">Nhập lại mật khẩu</label>
+                    <input type="password" id="confirmPassword" class="form-control" placeholder="Nhập lại mật khẩu" required>
+                </div>
+
+                <p id="error" class="text-danger small mb-3"></p>
+
+                <button type="submit" id="submit" class="btn btn-primary w-100">Đăng ký</button>
+
+                <p class="text-center small mt-3 mb-0">
+                    Đã có tài khoản? <a href="../tv3/login.html">Đăng nhập</a>
+                </p>
+            </form>
+        </div>
     </main>
 
     <div id="footer"></div>
