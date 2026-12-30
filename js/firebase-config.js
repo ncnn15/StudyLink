@@ -1,19 +1,17 @@
-// File cấu hình Firebase dùng chung - TV3 quản lý
-import { initializeApp } from "https://www.gstatic.com/firebasejs/12.12.0/firebase-app.js";
-import { getAuth } from "https://www.gstatic.com/firebasejs/12.12.0/firebase-auth.js";
-import { getFirestore } from "https://www.gstatic.com/firebasejs/12.12.0/firebase-firestore.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+import { getAuth } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+import { getFirestore } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 
-// TV3: tạo project trên Firebase Console rồi dán cấu hình của nhóm vào đây
 const firebaseConfig = {
-    apiKey: "DAN_API_KEY",
-    authDomain: "DAN_AUTH_DOMAIN",
-    projectId: "DAN_PROJECT_ID",
-    appId: "DAN_APP_ID"
+  apiKey: "AIzaSyA9OoTeQglZBaVjPfv17NvCX-klsSEAEYQ",
+  authDomain: "studylink-5df97.firebaseapp.com",
+  projectId: "studylink-5df97",
+  storageBucket: "studylink-5df97.firebasestorage.app",
+  messagingSenderId: "755429305203",
+  appId: "1:755429305203:web:54c056ca17d0609ea2b306",
+  measurementId: "G-ZY2ET6EPN6",
 };
 
 const app = initializeApp(firebaseConfig);
-
 export const auth = getAuth(app);
 export const db = getFirestore(app);
-
-// TV3: dùng onAuthStateChanged để đổi nút #nut-dang-nhap thành Đăng nhập / Đăng xuất
