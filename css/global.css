@@ -1,0 +1,58 @@
+/* CSS dùng chung - TV1 quản lý */
+:root {
+    --mau-chinh: #1f4e79;
+    --mau-dam: #163a5a;
+    --mau-nen: #f5f6f8;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: var(--mau-nen);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+main {
+    flex: 1;
+}
+
+.nen-chinh {
+    background-color: var(--mau-chinh);
+}
+
+.btn-chinh {
+    background-color: var(--mau-chinh);
+    color: #ffffff;
+}
+
+.btn-chinh:hover {
+    background-color: var(--mau-dam);
+    color: #ffffff;
+}
+
+/* Lưới thẻ tài liệu: 3 cột máy tính, 1 cột điện thoại */
+.luoi-the {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.the-tai-lieu {
+    background-color: #ffffff;
+    border: 1px solid #dddddd;
+    border-radius: 6px;
+    padding: 12px;
+}
+
+@media (max-width: 1023px) {
+    .luoi-the {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .luoi-the {
+        grid-template-columns: 1fr;
+    }
+}
