@@ -1,7 +1,7 @@
 /* CSS dùng chung - TV1 quản lý */
 :root {
-    --mau-chinh: #1f4e79;
-    --mau-dam: #163a5a;
+    --mau-chinh: #1d4f9c;
+    --mau-dam: #163d7a;
     --mau-nen: #f5f6f8;
 }
 
@@ -31,7 +31,11 @@ main {
     color: #ffffff;
 }
 
-/* Lưới thẻ tài liệu: 3 cột máy tính, 1 cột điện thoại */
+.logo {
+    height: 40px;
+}
+
+/* Lưới thẻ tài liệu */
 .luoi-the {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -43,6 +47,8 @@ main {
     border: 1px solid #dddddd;
     border-radius: 6px;
     padding: 12px;
+    display: flex;
+    flex-direction: column;
 }
 
 @media (max-width: 1023px) {
