@@ -1,1 +1,17 @@
 /* CSS riêng của Thành viên 2 */
+.register-card {
+    max-width: 460px;
+}
+
+.detail-main {
+    max-width: 900px;
+}
+
+.avatar-circle {
+    width: 80px;
+    height: 80px;
+}
+
+.text-pre {
+    white-space: pre-line;
+}
