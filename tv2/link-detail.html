@@ -11,15 +11,90 @@
 <body data-goc="../">
     <div id="navbar"></div>
 
-    <main class="container py-4">
-        <h2>Chi tiết tài liệu</h2>
-        <!-- Thành viên 2 làm:
-        - Đọc ?id= , getDoc bảng links; không có thì báo "Không tìm thấy tài liệu" và nút quay lại
-        - Hiện tiêu đề, người đóng góp, ngày đăng, môn học, loại, mô tả
-        - Nút "Mở tài liệu gốc" (target="_blank" rel="noopener noreferrer")
-        - Nút Ghim / Đã ghim: setDoc hoặc deleteDoc, id = uid_linkId
-        - Bình luận: tải theo linkId, chặn gửi rỗng, nhắc đăng nhập, bình luận mới lên đầu
-        -->
+    <main class="container py-4" style="max-width: 900px">
+        <div id="loadingState" class="text-center py-5">
+            <div class="spinner-border text-primary"></div>
+            <p class="mt-2 text-secondary mb-0">Đang tải tài liệu...</p>
+        </div>
+
+        <div id="notFoundState" class="card shadow-sm p-5 text-center d-none">
+            <h2 class="h4 mb-2">Không tìm thấy tài liệu</h2>
+            <p class="text-secondary mb-4">Đường dẫn không hợp lệ hoặc tài liệu đã bị xóa.</p>
+            <div>
+                <a href="../tv1/links.html" class="btn btn-primary">Quay lại kho tài liệu</a>
+            </div>
+        </div>
+
+        <div id="errorState" class="alert alert-danger d-none">
+            <span id="errorText">Đã xảy ra lỗi khi tải tài liệu.</span>
+        </div>
+
+        <div id="detailContent" class="d-none">
+            <div class="mb-3">
+                <a href="../tv1/links.html" class="btn btn-sm btn-outline-secondary">Quay lại danh sách</a>
+            </div>
+
+            <article class="card shadow-sm p-4 mb-4">
+                <div class="d-flex flex-wrap gap-2 mb-3">
+                    <span id="categoryBadge" class="badge bg-primary"></span>
+                    <span id="typeBadge" class="badge bg-secondary"></span>
+                </div>
+
+                <h2 id="linkTitle" class="h3 mb-3 text-break"></h2>
+
+                <div class="d-flex flex-wrap gap-3 text-secondary small mb-3">
+                    <span>Người đóng góp: <strong id="authorName" class="text-dark"></strong></span>
+                    <span>Ngày đăng: <strong id="createdDate" class="text-dark"></strong></span>
+                </div>
+
+                <p id="linkDescription" class="mb-4 text-break" style="white-space: pre-line"></p>
+
+                <div class="d-flex flex-wrap gap-2 align-items-center">
+                    <a
+                        id="openLinkBtn"
+                        href="../tv1/links.html"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="btn btn-primary"
+                    >
+                        Mở tài liệu gốc
+                    </a>
+                    <button type="button" id="pinBtn" class="btn btn-outline-secondary">
+                        Ghim tài liệu
+                    </button>
+                </div>
+                <p id="pinMessage" class="small text-danger mt-2 mb-0 d-none"></p>
+            </article>
+
+            <section class="card shadow-sm p-4">
+                <h3 class="h5 mb-3">Bình luận (<span id="commentCount">0</span>)</h3>
+
+                <div id="commentLoginNotice" class="alert alert-info py-2 small mb-3">
+                    Vui lòng <a href="../tv3/login.html" class="alert-link">đăng nhập</a> để gửi bình luận.
+                </div>
+
+                <form id="comment-form" class="mb-4 d-none" novalidate>
+                    <div class="mb-2">
+                        <textarea
+                            id="commentInput"
+                            class="form-control"
+                            rows="3"
+                            placeholder="Chia sẻ nhận xét hoặc câu hỏi về tài liệu này..."
+                            required
+                        ></textarea>
+                    </div>
+                    <p id="commentError" class="text-danger small mb-2"></p>
+                    <button type="submit" id="commentSubmitBtn" class="btn btn-primary btn-sm">
+                        Gửi bình luận
+                    </button>
+                </form>
+
+                <p id="noCommentText" class="text-secondary small mb-0">
+                    Chưa có bình luận nào. Hãy là người đầu tiên bình luận!
+                </p>
+                <div id="commentList" class="d-flex flex-column gap-3"></div>
+            </section>
+        </div>
     </main>
 
     <div id="footer"></div>
