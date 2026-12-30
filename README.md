@@ -26,7 +26,7 @@ Mỗi thành viên phụ trách trọn vẹn **3 trang web (1 Khó + 1 Trung bì
 | Thành viên                 | Họ tên & MSSV     | Trang Khó                                 | Trang Trung bình                       | Trang Dễ                  | Phần việc chung                               |
 | -------------------------- | ----------------- | ----------------------------------------- | -------------------------------------- | ------------------------- | --------------------------------------------- |
 | **TV1** (Khám phá & UI)    | _(Phạm Dương Khanh)_       | `links.html` (Tìm kiếm & Lọc)             | `favorites.html` (Tủ link đã ghim)     | `index.html` (Trang chủ)  | Viết `css/global.css`, Navbar & Footer chung  |
-| **TV2** (Tương tác & User) | _(tự điền)_       | `link-detail.html` (Chi tiết & Bình luận) | `profile.html` (Hồ sơ & Thống kê)      | `register.html` (Đăng ký) | Cấu hình Security Rules & nhập 10–12 link mẫu |
+| **TV2** (Tương tác & User) | _(Nguyễn Thành Long)_       | `link-detail.html` (Chi tiết & Bình luận) | `profile.html` (Hồ sơ & Thống kê)      | `register.html` (Đăng ký) | Cấu hình Security Rules & nhập 10–12 link mẫu |
 | **TV3** (CRUD & Auth)      | _(Trần Đức Minh)_ | `link-form.html` (Form Thêm / Sửa)        | `my-links.html` (Quản lý link cá nhân) | `login.html` (Đăng nhập)  | Tạo `js/firebase-config.js` & trạng thái Auth |
 
 ## 2. Quy ước dữ liệu Firestore
