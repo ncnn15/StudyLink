@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hồ sơ cá nhân - StudyLink Hub</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    />
+    <link rel="stylesheet" href="css/global.css" />
+  </head>
+  <body class="bg-light d-flex flex-column min-vh-100">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="index.html">StudyLink Hub</a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#mainNav"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+          <ul class="navbar-nav me-auto">
+            <li class="nav-item">
+              <a class="nav-link" href="index.html">Trang chủ</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="links.html">Kho tài liệu</a>
+            </li>
+          </ul>
+          <ul class="navbar-nav ms-auto d-none" id="nav-guest">
+            <li class="nav-item">
+              <a class="nav-link" href="login.html">Đăng nhập</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="register.html">Đăng ký</a>
+            </li>
+          </ul>
+          <ul class="navbar-nav ms-auto" id="nav-user">
+            <li class="nav-item">
+              <a class="nav-link" href="favorites.html">Đã ghim</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="my-links.html">Link của tôi</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link active" href="profile.html">Hồ sơ</a>
+            </li>
+            <li class="nav-item">
+              <button type="button" id="nav-logout" class="btn btn-outline-light btn-sm ms-lg-2 mt-2 mt-lg-1">
+                Đăng xuất
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <main class="container flex-grow-1 py-4">
+      <div id="loadingState" class="text-center py-5">
+        <div class="spinner-border text-primary"></div>
+        <p class="mt-2 text-secondary mb-0">Đang tải hồ sơ...</p>
+      </div>
+
+      <div id="errorState" class="alert alert-danger d-none">
+        <span id="errorText">Không thể tải dữ liệu hồ sơ.</span>
+      </div>
+
+      <div id="profileContent" class="row g-4 d-none">
+        <div class="col-12 col-lg-4">
+          <div class="card shadow-sm text-center p-4">
+            <div
+              id="avatar"
+              class="rounded-circle bg-primary text-white fw-bold fs-2 d-flex align-items-center justify-content-center mx-auto mb-3"
+              style="width: 80px; height: 80px"
+            >
+              U
+            </div>
+            <h1 id="displayName" class="h5 mb-1 text-break">Sinh viên</h1>
+            <p id="displayEmail" class="text-secondary small mb-2 text-break"></p>
+            <div class="mb-2">
+              <span id="displayClass" class="badge bg-secondary d-none"></span>
+            </div>
+            <p id="displayJoined" class="small text-secondary mb-3 d-none"></p>
+            <button type="button" id="logoutBtn" class="btn btn-outline-danger w-100">
+              Đăng xuất
+            </button>
+          </div>
+        </div>
+
+        <div class="col-12 col-lg-8">
+          <div class="row g-3 mb-4">
+            <div class="col-12 col-sm-4">
+              <div class="card shadow-sm text-center p-3 h-100">
+                <div id="statLinks" class="h3 fw-bold text-primary mb-1">0</div>
+                <div class="small text-secondary">Tài liệu đã đóng góp</div>
+              </div>
+            </div>
+            <div class="col-12 col-sm-4">
+              <div class="card shadow-sm text-center p-3 h-100">
+                <div id="statFavorites" class="h3 fw-bold text-warning mb-1">0</div>
+                <div class="small text-secondary">Tài liệu đã ghim</div>
+              </div>
+            </div>
+            <div class="col-12 col-sm-4">
+              <div class="card shadow-sm text-center p-3 h-100">
+                <div id="statComments" class="h3 fw-bold text-success mb-1">0</div>
+                <div class="small text-secondary">Bình luận đã viết</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card shadow-sm p-4">
+            <h2 class="h5 mb-3">Cập nhật thông tin sinh viên</h2>
+            <form id="profile-form" novalidate>
+              <div class="mb-3">
+                <label for="email" class="form-label">Email</label>
+                <input type="email" id="email" class="form-control bg-light" readonly />
+              </div>
+
+              <div class="mb-3">
+                <label for="fullName" class="form-label">Họ và tên</label>
+                <input type="text" id="fullName" class="form-control" required />
+              </div>
+
+              <div class="row g-3 mb-3">
+                <div class="col-12 col-sm-5">
+                  <label for="studentClass" class="form-label">Lớp</label>
+                  <input type="text" id="studentClass" class="form-control" placeholder="VD: 67HTTT1" />
+                </div>
+                <div class="col-12 col-sm-7">
+                  <label for="major" class="form-label">Chuyên ngành</label>
+                  <input type="text" id="major" class="form-control" placeholder="VD: Hệ thống thông tin" />
+                </div>
+              </div>
+
+              <p id="formError" class="text-danger small mb-2"></p>
+              <p id="formSuccess" class="text-success small mb-2"></p>
+
+              <button type="submit" id="saveBtn" class="btn btn-primary">Lưu thay đổi</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="bg-white border-top py-3 text-center small text-secondary mt-auto">
+      <div class="container">StudyLink Hub - Kho lưu trữ Link &amp; Tài liệu học tập IT</div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="js/profile.js"></script>
+  </body>
+</html>
