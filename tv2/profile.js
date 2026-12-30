@@ -1,4 +1,4 @@
-import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
 import {
   collection,
   doc,
@@ -9,7 +9,7 @@ import {
   setDoc,
   updateDoc,
   where
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 import { auth, db } from "../js/firebase-config.js";
 
 const loadingState = document.getElementById("loadingState");
@@ -81,16 +81,13 @@ logoutBtn.addEventListener("click", async function () {
 });
 
 async function loadStats(uid) {
-  const qLinks = query(collection(db, "links"), where("userId", "==", uid));
-  const linksSnap = await getDocs(qLinks);
+  const linksSnap = await getDocs(query(collection(db, "links"), where("userId", "==", uid)));
   statLinksEl.textContent = linksSnap.size;
 
-  const qFavorites = query(collection(db, "favorites"), where("userId", "==", uid));
-  const favoritesSnap = await getDocs(qFavorites);
+  const favoritesSnap = await getDocs(query(collection(db, "favorites"), where("userId", "==", uid)));
   statFavoritesEl.textContent = favoritesSnap.size;
 
-  const qComments = query(collection(db, "comments"), where("userId", "==", uid));
-  const commentsSnap = await getDocs(qComments);
+  const commentsSnap = await getDocs(query(collection(db, "comments"), where("userId", "==", uid)));
   statCommentsEl.textContent = commentsSnap.size;
 }
 
@@ -104,8 +101,7 @@ onAuthStateChanged(auth, async function (user) {
   hasUserDoc = false;
 
   try {
-    const userRef = doc(db, "users", user.uid);
-    const userSnap = await getDoc(userRef);
+    const userSnap = await getDoc(doc(db, "users", user.uid));
 
     let fullName = "";
     let studentClass = "";
