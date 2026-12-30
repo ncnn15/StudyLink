@@ -1,12 +1,9 @@
-import { createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import {
-  doc,
-  serverTimestamp,
-  setDoc
-} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+import { doc, serverTimestamp, setDoc } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 import { auth, db } from "../js/firebase-config.js";
 
 const form = document.getElementById("register-form");
+const emailInput = document.getElementById("email");
 const errorEl = document.getElementById("error");
 const submitBtn = document.getElementById("submit");
 
@@ -33,7 +30,6 @@ form.addEventListener("submit", async function (e) {
   const fullName = document.getElementById("fullName").value.trim();
   const studentClass = document.getElementById("studentClass").value.trim();
   const major = document.getElementById("major").value.trim();
-  const emailInput = document.getElementById("email");
   const email = emailInput.value.trim();
   const password = document.getElementById("password").value;
   const confirmPassword = document.getElementById("confirmPassword").value;
@@ -42,7 +38,9 @@ form.addEventListener("submit", async function (e) {
     errorEl.textContent = "Vui lòng nhập họ và tên.";
     return;
   }
-  if (email === "" || !emailInput.checkValidity() || !email.includes(".")) {
+  const atPos = email.indexOf("@");
+  const dotPos = email.lastIndexOf(".");
+  if (email === "" || email.includes(" ") || atPos <= 0 || dotPos <= atPos + 1 || dotPos >= email.length - 1 || !emailInput.checkValidity()) {
     errorEl.textContent = "Email không đúng định dạng.";
     return;
   }
