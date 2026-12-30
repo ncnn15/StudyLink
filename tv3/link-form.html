@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Thêm / Sửa tài liệu - StudyLink Hub</title>
+    <link rel="stylesheet" href="../assets/vendor/bootstrap/bootstrap.min.css">
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="tv3.css">
+</head>
+<body data-goc="../">
+    <div id="navbar"></div>
+
+    <main class="container py-4">
+        <h2>Thêm / Sửa tài liệu</h2>
+        <!-- Thành viên 3 làm:
+        - Form 1 cột: Tiêu đề, URL, Môn học, Loại tài liệu, Mô tả, nút Lưu và Hủy
+        - Không có ?id= là thêm mới (addDoc kèm userId, authorName)
+        - Có ?id= là sửa (getDoc, kiểm tra đúng chủ, updateDoc)
+        - Kiểm tra tiêu đề >= 5 ký tự, đã chọn môn và loại, URL http/https (new URL trong try/catch)
+        - Khóa nút Lưu khi đang gửi
+        -->
+    </main>
+
+    <div id="footer"></div>
+
+    <script src="../assets/vendor/bootstrap/bootstrap.bundle.min.js"></script>
+    <script src="../js/layout.js"></script>
+    <script type="module" src="link-form.js"></script>
+</body>
+</html>
