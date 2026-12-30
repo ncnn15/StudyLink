@@ -1,1 +1,24 @@
 /* CSS riêng của Thành viên 1 */
+.banner {
+    background-color: var(--mau-chinh);
+    color: #ffffff;
+    border-radius: 6px;
+    padding: 32px 24px;
+}
+
+.o-mon {
+    display: block;
+    height: 100%;
+    background-color: #ffffff;
+    border: 1px solid #dddddd;
+    border-radius: 6px;
+    padding: 16px 8px;
+    text-align: center;
+    text-decoration: none;
+    color: var(--mau-chinh);
+    font-weight: bold;
+}
+
+.o-mon:hover {
+    border-color: var(--mau-chinh);
+}

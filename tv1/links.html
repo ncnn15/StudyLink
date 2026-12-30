@@ -13,14 +13,42 @@
 
     <main class="container py-4">
         <h2>Kho tài liệu</h2>
-        <!-- Thành viên 1 làm:
-        - getDocs bảng links, mới nhất lên đầu
-        - Lọc cùng lúc theo từ khóa, môn học, loại học liệu
-        - Đọc ?q= và ?category= trên URL để lọc ngay
-        - 3 trạng thái: đang tải, không có kết quả (nút Xóa bộ lọc), lỗi (try/catch)
-        - Thẻ: nhãn môn học, nút mở link ở tab mới, nút Xem chi tiết sang ../tv2/link-detail.html?id=...
-        - Dùng class luoi-the và the-tai-lieu trong global.css
-        -->
+
+        <div class="row g-2 mb-3">
+            <div class="col-md-6">
+                <input type="text" id="tu-khoa" class="form-control" placeholder="Tìm theo tiêu đề hoặc mô tả">
+            </div>
+            <div class="col-md-3">
+                <select id="mon-hoc" class="form-select">
+                    <option value="">Tất cả môn học</option>
+                    <option>Lập trình Web</option>
+                    <option>Cơ sở dữ liệu</option>
+                    <option>Mạng máy tính</option>
+                    <option>Cấu trúc dữ liệu</option>
+                    <option>Công cụ &amp; Git</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <select id="loai" class="form-select">
+                    <option value="">Tất cả loại</option>
+                    <option>Video</option>
+                    <option>PDF / Slide</option>
+                    <option>GitHub</option>
+                    <option>Bài viết</option>
+                </select>
+            </div>
+        </div>
+
+        <div id="dang-tai" class="text-center py-4">
+            <div class="spinner-border text-secondary"></div>
+            <p>Đang tải tài liệu...</p>
+        </div>
+        <div id="trong" class="text-center py-4 d-none">
+            <p>Không tìm thấy tài liệu phù hợp.</p>
+            <button type="button" id="nut-xoa-loc" class="btn btn-outline-secondary">Xóa bộ lọc</button>
+        </div>
+        <div id="loi" class="alert alert-danger d-none">Không tải được dữ liệu. Vui lòng kiểm tra mạng rồi tải lại trang.</div>
+        <div id="danh-sach" class="luoi-the"></div>
     </main>
 
     <div id="footer"></div>
