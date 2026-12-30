@@ -12,13 +12,85 @@
     <div id="navbar"></div>
 
     <main class="container py-4">
-        <h2>Hồ sơ cá nhân</h2>
-        <!-- Thành viên 2 làm:
-        - Chưa đăng nhập thì chuyển về ../tv3/login.html
-        - Đổ users/{uid} vào form, sửa Họ tên, Lớp, Chuyên ngành bằng updateDoc
-        - Ảnh đại diện là chữ cái đầu của tên, ô Email readonly, nút Đăng xuất
-        - 3 ô thống kê: số tài liệu đóng góp, đã ghim, bình luận
-        -->
+        <h2 class="mb-4">Hồ sơ cá nhân</h2>
+
+        <div id="loadingState" class="text-center py-5">
+            <div class="spinner-border text-primary"></div>
+            <p class="mt-2 text-secondary mb-0">Đang tải hồ sơ...</p>
+        </div>
+
+        <div id="errorState" class="alert alert-danger d-none">
+            <span id="errorText">Không thể tải dữ liệu hồ sơ.</span>
+        </div>
+
+        <div id="profileContent" class="row g-4 d-none">
+            <div class="col-12 col-lg-4">
+                <div class="card shadow-sm text-center p-4">
+                    <div id="avatar" class="rounded-circle bg-primary text-white fw-bold fs-2 d-flex align-items-center justify-content-center mx-auto mb-3" style="width: 80px; height: 80px">U</div>
+                    <h3 id="displayName" class="h5 mb-1 text-break">Sinh viên</h3>
+                    <p id="displayEmail" class="text-secondary small mb-2 text-break"></p>
+                    <div class="mb-2">
+                        <span id="displayClass" class="badge bg-secondary d-none"></span>
+                    </div>
+                    <p id="displayJoined" class="small text-secondary mb-3 d-none"></p>
+                    <button type="button" id="logoutBtn" class="btn btn-outline-danger w-100">Đăng xuất</button>
+                </div>
+            </div>
+
+            <div class="col-12 col-lg-8">
+                <div class="row g-3 mb-4">
+                    <div class="col-12 col-sm-4">
+                        <div class="card shadow-sm text-center p-3 h-100">
+                            <div id="statLinks" class="h3 fw-bold text-primary mb-1">0</div>
+                            <div class="small text-secondary">Tài liệu đã đóng góp</div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-4">
+                        <div class="card shadow-sm text-center p-3 h-100">
+                            <div id="statFavorites" class="h3 fw-bold text-warning mb-1">0</div>
+                            <div class="small text-secondary">Tài liệu đã ghim</div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-4">
+                        <div class="card shadow-sm text-center p-3 h-100">
+                            <div id="statComments" class="h3 fw-bold text-success mb-1">0</div>
+                            <div class="small text-secondary">Bình luận đã viết</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card shadow-sm p-4">
+                    <h3 class="h5 mb-3">Cập nhật thông tin sinh viên</h3>
+                    <form id="profile-form" novalidate>
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email</label>
+                            <input type="email" id="email" class="form-control bg-light" readonly>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="fullName" class="form-label">Họ và tên</label>
+                            <input type="text" id="fullName" class="form-control" required>
+                        </div>
+
+                        <div class="row g-3 mb-3">
+                            <div class="col-12 col-sm-5">
+                                <label for="studentClass" class="form-label">Lớp</label>
+                                <input type="text" id="studentClass" class="form-control" placeholder="VD: 67HTTT1">
+                            </div>
+                            <div class="col-12 col-sm-7">
+                                <label for="major" class="form-label">Chuyên ngành</label>
+                                <input type="text" id="major" class="form-control" placeholder="VD: Hệ thống thông tin">
+                            </div>
+                        </div>
+
+                        <p id="formError" class="text-danger small mb-2"></p>
+                        <p id="formSuccess" class="text-success small mb-2"></p>
+
+                        <button type="submit" id="saveBtn" class="btn btn-primary">Lưu thay đổi</button>
+                    </form>
+                </div>
+            </div>
+        </div>
     </main>
 
     <div id="footer"></div>
