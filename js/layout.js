@@ -27,8 +27,3 @@ document.getElementById("footer").innerHTML = `
 <footer class="nen-chinh text-white text-center py-3 mt-4">
     <small>StudyLink Hub - Bài tập lớn Lập trình Web cơ bản - Đại học Thủy Lợi</small>
 </footer>`;
-
-if (location.protocol === "file:") {
-    document.getElementById("navbar").innerHTML +=
-        '<div class="alert alert-warning text-center rounded-0">Hãy mở trang bằng Live Server để thấy dữ liệu.</div>';
-}
