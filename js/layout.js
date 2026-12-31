@@ -16,9 +16,9 @@ document.getElementById("navbar").innerHTML = `
                 <li class="nav-item"><a class="nav-link" href="${goc}tv1/links.html">Kho tài liệu</a></li>
                 <li class="nav-item"><a class="nav-link" href="${goc}tv1/favorites.html">Đã ghim</a></li>
                 <li class="nav-item"><a class="nav-link" href="${goc}tv3/my-links.html">Tài liệu của tôi</a></li>
-                <li class="nav-item"><a class="nav-link" href="${goc}tv2/profile.html">Hồ sơ</a></li>
+                <li class="nav-item"><a class="nav-link" href="${goc}profile.html">Hồ sơ</a></li>
             </ul>
-            <a id="nut-dang-nhap" class="btn btn-chinh btn-sm" href="${goc}tv3/login.html">Đăng nhập</a>
+            <a id="nut-dang-nhap" class="btn btn-chinh btn-sm" href="${goc}tv3/log/login.html">Đăng nhập</a>
         </div>
     </div>
 </nav>`;
