@@ -30,28 +30,19 @@ async function taiTaiLieuMoi() {
         });
 
         danhSach.innerHTML = html;
-        if (ketQua.empty) {
-            thongBao.textContent = "Chưa có tài liệu nào.";
-        } else {
-            thongBao.textContent = "";
-        }
+        thongBao.textContent = "";
+        if (ketQua.empty) thongBao.textContent = "Chưa có tài liệu nào.";
     } catch (loi) {
         console.log(loi);
         thongBao.textContent = "Không tải được dữ liệu. Vui lòng kiểm tra mạng.";
     }
 }
 
-function hienDuLieuMau() {
-    let html = "";
-    for (let i = 0; i < duLieuMau.length; i++) {
-        html += taoThe(duLieuMau[i].id, duLieuMau[i], "");
-    }
-    danhSach.innerHTML = html;
-    thongBao.textContent = "";
-}
-
 if (chuaCoFirebase) {
-    hienDuLieuMau();
+    for (let i = 0; i < duLieuMau.length; i++) {
+        danhSach.innerHTML += taoThe(duLieuMau[i].id, duLieuMau[i], "");
+    }
+    thongBao.textContent = "";
 } else {
     taiTaiLieuMoi();
 }

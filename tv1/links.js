@@ -40,11 +40,7 @@ function locVaHienThi() {
     }
     danhSach.innerHTML = html;
 
-    if (dem === 0) {
-        trong.classList.remove("d-none");
-    } else {
-        trong.classList.add("d-none");
-    }
+    trong.classList.toggle("d-none", dem > 0);
 }
 
 async function taiDuLieu() {

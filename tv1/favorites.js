@@ -31,47 +31,26 @@ function hienThi() {
     danhSach.innerHTML = html;
     soLuong.textContent = daGhim.length;
 
-    if (daGhim.length === 0) {
-        trong.classList.remove("d-none");
-    } else {
-        trong.classList.add("d-none");
-    }
+    trong.classList.toggle("d-none", daGhim.length > 0);
 
-    if (daGhim.length > 0 && dem === 0) {
-        thongBao.textContent = "Không có tài liệu nào thuộc môn này.";
-    } else {
-        thongBao.textContent = "";
-    }
+    thongBao.textContent = "";
+    if (daGhim.length > 0 && dem === 0) thongBao.textContent = "Không có tài liệu nào thuộc môn này.";
 
     let cacNut = document.querySelectorAll(".nut-bo-ghim");
     for (let i = 0; i < cacNut.length; i++) {
-        cacNut[i].addEventListener("click", function () {
-            boGhim(cacNut[i]);
-        });
+        cacNut[i].onclick = function () {
+            boGhim(cacNut[i].dataset.id);
+        };
     }
 }
 
-async function boGhim(nut) {
-    let linkId = nut.dataset.id;
-    nut.disabled = true;
-
+async function boGhim(linkId) {
     try {
-        if (!chuaCoFirebase) {
-            await deleteDoc(doc(db, "favorites", uid + "_" + linkId));
-        }
-
-        let conLai = [];
-        for (let i = 0; i < daGhim.length; i++) {
-            if (daGhim[i].linkId !== linkId) {
-                conLai.push(daGhim[i]);
-            }
-        }
-        daGhim = conLai;
+        if (!chuaCoFirebase) await deleteDoc(doc(db, "favorites", uid + "_" + linkId));
+        daGhim = daGhim.filter(item => item.linkId !== linkId);
         hienThi();
     } catch (loi) {
-        console.log(loi);
         alert("Bỏ ghim không thành công, bạn thử lại nhé.");
-        nut.disabled = false;
     }
 }
 

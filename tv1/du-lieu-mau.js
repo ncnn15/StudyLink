@@ -22,29 +22,5 @@ export let duLieuMau = [
         category: "Cơ sở dữ liệu",
         resourceType: "Bài viết",
         description: "Các câu lệnh SQL cơ bản có ví dụ."
-    },
-    {
-        id: "mau4", linkId: "mau4",
-        title: "Tìm hiểu mạng máy tính",
-        url: "https://www.cloudflare.com/learning/",
-        category: "Mạng máy tính",
-        resourceType: "Bài viết",
-        description: "Giải thích DNS, HTTP, bảo mật mạng."
-    },
-    {
-        id: "mau5", linkId: "mau5",
-        title: "Thuật toán viết bằng Python",
-        url: "https://github.com/TheAlgorithms/Python",
-        category: "Cấu trúc dữ liệu",
-        resourceType: "GitHub",
-        description: "Code mẫu các thuật toán và cấu trúc dữ liệu."
-    },
-    {
-        id: "mau6", linkId: "mau6",
-        title: "Tài liệu JavaScript trên MDN",
-        url: "https://developer.mozilla.org/en-US/docs/Web/JavaScript",
-        category: "Lập trình Web",
-        resourceType: "Bài viết",
-        description: "Tài liệu tra cứu JavaScript."
     }
 ];
