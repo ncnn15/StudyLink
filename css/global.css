@@ -1,4 +1,3 @@
-/* CSS dùng chung - TV1 quản lý */
 :root {
     --mau-chinh: #1d4f9c;
     --mau-dam: #163d7a;
@@ -35,7 +34,6 @@ main {
     height: 40px;
 }
 
-/* Lưới thẻ tài liệu */
 .luoi-the {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
