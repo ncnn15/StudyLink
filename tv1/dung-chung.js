@@ -22,7 +22,7 @@ export function taoThe(id, link, goc, nutThem = "") {
         <p class="small text-muted">${anToan(link.description)}</p>
         <div class="mt-auto">
             <a class="btn btn-chinh btn-sm" href="${anToan(url)}" target="_blank" rel="noopener noreferrer">Mở link</a>
-            <a class="btn btn-outline-secondary btn-sm" href="${goc}tv2/link-detail.html?id=${id}">Xem chi tiết</a>
+            <a class="btn btn-outline-secondary btn-sm" href="${goc}link-detail.html?id=${id}">Xem chi tiết</a>
             ${nutThem}
         </div>
     </div>`;

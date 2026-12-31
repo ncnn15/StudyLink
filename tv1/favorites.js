@@ -103,7 +103,7 @@ if (chuaCoFirebase) {
 } else {
     onAuthStateChanged(auth, function (user) {
         if (!user) {
-            location.href = "../tv3/login.html";
+            location.href = "../tv3/log/login.html";
             return;
         }
         uid = user.uid;
