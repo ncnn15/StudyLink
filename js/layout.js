@@ -1,5 +1,3 @@
-// Navbar và Footer dùng chung cho 9 trang - TV1 quản lý
-// goc: đường dẫn về thư mục gốc (trang ở ngoài là "", trang trong tv1, tv2, tv3 là "../")
 let goc = document.body.dataset.goc || "";
 
 document.getElementById("navbar").innerHTML = `
@@ -30,7 +28,6 @@ document.getElementById("footer").innerHTML = `
     <small>StudyLink Hub - Bài tập lớn Lập trình Web cơ bản - Đại học Thủy Lợi</small>
 </footer>`;
 
-// Nhắc khi mở file trực tiếp (không qua Live Server thì JavaScript module không chạy)
 if (location.protocol === "file:") {
     document.getElementById("navbar").innerHTML +=
         '<div class="alert alert-warning text-center rounded-0">Hãy mở trang bằng Live Server để thấy dữ liệu.</div>';
