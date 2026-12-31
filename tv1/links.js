@@ -1,4 +1,3 @@
-// Kho tài liệu - Thành viên 1
 import { db } from "../js/firebase-config.js";
 import { collection, query, orderBy, getDocs } from "https://www.gstatic.com/firebasejs/12.12.0/firebase-firestore.js";
 import { taoThe } from "./dung-chung.js";
@@ -12,10 +11,11 @@ let trong = document.getElementById("trong");
 let hopLoi = document.getElementById("loi");
 let danhSach = document.getElementById("danh-sach");
 
-let tatCa = []; // toàn bộ tài liệu lấy từ Firestore
+let tatCa = [];
 let daTaiXong = false;
 
-// Lọc theo cả 3 điều kiện rồi hiển thị
+let chuaCoFirebase = db.app.options.projectId === "DAN_PROJECT_ID";
+
 function locVaHienThi() {
     if (!daTaiXong) return;
 
@@ -23,24 +23,28 @@ function locVaHienThi() {
     let mon = oMon.value;
     let loai = oLoai.value;
 
-    let ketQua = tatCa.filter(function (link) {
+    let html = "";
+    let dem = 0;
+
+    for (let i = 0; i < tatCa.length; i++) {
+        let link = tatCa[i];
         let tieuDe = (link.title || "").toLowerCase();
         let moTa = (link.description || "").toLowerCase();
 
-        let dungTuKhoa = tieuDe.includes(tuKhoa) || moTa.includes(tuKhoa);
-        let dungMon = mon === "" || link.category === mon;
-        let dungLoai = loai === "" || link.resourceType === loai;
+        if (!tieuDe.includes(tuKhoa) && !moTa.includes(tuKhoa)) continue;
+        if (mon !== "" && link.category !== mon) continue;
+        if (loai !== "" && link.resourceType !== loai) continue;
 
-        return dungTuKhoa && dungMon && dungLoai;
-    });
-
-    let html = "";
-    ketQua.forEach(function (link) {
         html += taoThe(link.id, link, "../");
-    });
+        dem++;
+    }
     danhSach.innerHTML = html;
 
-    trong.classList.toggle("d-none", ketQua.length > 0);
+    if (dem === 0) {
+        trong.classList.remove("d-none");
+    } else {
+        trong.classList.add("d-none");
+    }
 }
 
 async function taiDuLieu() {
@@ -53,7 +57,9 @@ async function taiDuLieu() {
         }
 
         ketQua.forEach(function (d) {
-            tatCa.push({ id: d.id, ...d.data() });
+            let link = d.data();
+            link.id = d.id;
+            tatCa.push(link);
         });
         daTaiXong = true;
         locVaHienThi();
@@ -75,13 +81,11 @@ document.getElementById("nut-xoa-loc").addEventListener("click", function () {
     locVaHienThi();
 });
 
-// Đọc ?q= và ?category= khi chuyển từ trang chủ sang
 let thamSo = new URLSearchParams(location.search);
 oTuKhoa.value = thamSo.get("q") || "";
 oMon.value = thamSo.get("category") || "";
 
-if (db.app.options.projectId === "DAN_PROJECT_ID") {
-    // chưa có Firebase thì hiện dữ liệu mẫu
+if (chuaCoFirebase) {
     tatCa = duLieuMau;
     daTaiXong = true;
     dangTai.classList.add("d-none");

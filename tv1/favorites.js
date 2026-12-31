@@ -1,4 +1,3 @@
-// Tài liệu đã ghim - Thành viên 1
 import { auth, db } from "../js/firebase-config.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.12.0/firebase-auth.js";
 import { collection, query, where, getDocs, doc, deleteDoc } from "https://www.gstatic.com/firebasejs/12.12.0/firebase-firestore.js";
@@ -11,30 +10,68 @@ let thongBao = document.getElementById("thong-bao");
 let trong = document.getElementById("trong");
 let danhSach = document.getElementById("danh-sach");
 
-let daGhim = []; // danh sách đã ghim của người đang đăng nhập
+let daGhim = [];
 let uid = "";
-let dungMau = db.app.options.projectId === "DAN_PROJECT_ID";
+
+let chuaCoFirebase = db.app.options.projectId === "DAN_PROJECT_ID";
 
 function hienThi() {
     let mon = oMon.value;
-    let ketQua = daGhim.filter(function (item) {
-        return mon === "" || item.category === mon;
-    });
-
     let html = "";
-    ketQua.forEach(function (item) {
+    let dem = 0;
+
+    for (let i = 0; i < daGhim.length; i++) {
+        let item = daGhim[i];
+        if (mon !== "" && item.category !== mon) continue;
+
         let nut = `<button type="button" class="btn btn-outline-danger btn-sm nut-bo-ghim" data-id="${item.linkId}">Bỏ ghim</button>`;
         html += taoThe(item.linkId, item, "../", nut);
-    });
+        dem++;
+    }
     danhSach.innerHTML = html;
-
     soLuong.textContent = daGhim.length;
-    trong.classList.toggle("d-none", daGhim.length > 0);
 
-    if (daGhim.length > 0 && ketQua.length === 0) {
+    if (daGhim.length === 0) {
+        trong.classList.remove("d-none");
+    } else {
+        trong.classList.add("d-none");
+    }
+
+    if (daGhim.length > 0 && dem === 0) {
         thongBao.textContent = "Không có tài liệu nào thuộc môn này.";
     } else {
         thongBao.textContent = "";
+    }
+
+    let cacNut = document.querySelectorAll(".nut-bo-ghim");
+    for (let i = 0; i < cacNut.length; i++) {
+        cacNut[i].addEventListener("click", function () {
+            boGhim(cacNut[i]);
+        });
+    }
+}
+
+async function boGhim(nut) {
+    let linkId = nut.dataset.id;
+    nut.disabled = true;
+
+    try {
+        if (!chuaCoFirebase) {
+            await deleteDoc(doc(db, "favorites", uid + "_" + linkId));
+        }
+
+        let conLai = [];
+        for (let i = 0; i < daGhim.length; i++) {
+            if (daGhim[i].linkId !== linkId) {
+                conLai.push(daGhim[i]);
+            }
+        }
+        daGhim = conLai;
+        hienThi();
+    } catch (loi) {
+        console.log(loi);
+        alert("Bỏ ghim không thành công, bạn thử lại nhé.");
+        nut.disabled = false;
     }
 }
 
@@ -58,37 +95,12 @@ async function taiDanhSach() {
     }
 }
 
-// Bấm nút Bỏ ghim
-danhSach.addEventListener("click", async function (e) {
-    if (!e.target.classList.contains("nut-bo-ghim")) return;
-
-    let nut = e.target;
-    let linkId = nut.dataset.id;
-    nut.disabled = true;
-
-    try {
-        if (!dungMau) {
-            await deleteDoc(doc(db, "favorites", uid + "_" + linkId));
-        }
-        daGhim = daGhim.filter(function (item) {
-            return item.linkId !== linkId;
-        });
-        hienThi(); // vẽ lại thẻ và số lượng, không cần tải lại trang
-    } catch (loi) {
-        console.log(loi);
-        alert("Bỏ ghim không thành công, bạn thử lại nhé.");
-        nut.disabled = false;
-    }
-});
-
 oMon.addEventListener("change", hienThi);
 
-if (dungMau) {
-    // chưa có Firebase thì cho xem thử 2 tài liệu mẫu
-    daGhim = duLieuMau.slice(0, 2);
+if (chuaCoFirebase) {
+    daGhim = [duLieuMau[0], duLieuMau[1]];
     hienThi();
 } else {
-    // Chưa đăng nhập thì chuyển sang trang đăng nhập
     onAuthStateChanged(auth, function (user) {
         if (!user) {
             location.href = "../tv3/login.html";

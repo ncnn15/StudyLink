@@ -1,6 +1,3 @@
-// Hàm dùng chung cho 3 trang của Thành viên 1
-
-// Đổi ký tự đặc biệt để người dùng không chèn được mã HTML vào trang
 export function anToan(chu) {
     return String(chu || "")
         .replaceAll("&", "&amp;")
@@ -9,11 +6,11 @@ export function anToan(chu) {
         .replaceAll('"', "&quot;");
 }
 
-// Tạo một thẻ tài liệu
-// goc: đường dẫn về thư mục gốc, nutThem: nút thêm (dùng cho trang đã ghim)
 export function taoThe(id, link, goc, nutThem = "") {
-    // chỉ cho mở link http hoặc https
-    let url = String(link.url || "").startsWith("http") ? link.url : "#";
+    let url = "#";
+    if (link.url && link.url.startsWith("http")) {
+        url = link.url;
+    }
 
     return `
     <div class="the-tai-lieu">

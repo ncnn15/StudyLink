@@ -1,4 +1,3 @@
-// Tài liệu mẫu, chỉ hiện khi nhóm chưa dán cấu hình Firebase
 export let duLieuMau = [
     {
         id: "mau1", linkId: "mau1",
