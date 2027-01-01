@@ -1,4 +1,4 @@
-import { auth, db } from "./firebase-config.js";
+import { auth, db } from "../../js/firebase-config.js";
 import {
   onAuthStateChanged,
   signOut,
@@ -64,7 +64,7 @@ function makeRow(id, data) {
   actions.className = "actions text-end";
 
   const editLink = document.createElement("a");
-  editLink.href = "link-form.html?id=" + encodeURIComponent(id);
+  editLink.href = "../link-form/linkform.html?id=" + encodeURIComponent(id);
   editLink.className = "btn btn-sm btn-outline-primary me-2";
   editLink.textContent = "Sửa";
 
@@ -130,7 +130,7 @@ async function loadLinks(user) {
 
 onAuthStateChanged(auth, (user) => {
   if (!user) {
-    location.replace("login.html");
+    location.replace("../login/login.html");
     return;
   }
   $("retry").onclick = () => loadLinks(user);
@@ -139,5 +139,5 @@ onAuthStateChanged(auth, (user) => {
 
 $("logout").addEventListener("click", async () => {
   await signOut(auth);
-  location.href = "login.html";
+  location.href = "../login/login.html";
 });

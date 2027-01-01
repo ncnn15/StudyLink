@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chia sẻ tài liệu - StudyLink Hub</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    />
+  </head>
+  <body class="bg-light d-flex flex-column min-vh-100">
+    <header class="navbar bg-white border-bottom shadow-sm py-1">
+      <div class="container">
+        <a
+          href="../login/login.html"
+          class="navbar-brand d-flex flex-column align-items-center fw-bold fw-bold"
+        >
+          <img
+            src="../login/pic/boy-student-sitting-stack-books-with-laptop-flat-icon-illustration_1284-64037.avif"
+            height="50"
+          />
+          <span>StudyLink Hub</span>
+        </a>
+        <a
+          href="../my-link/my-link.html"
+          class="btn btn-outline-secondary btn-sm"
+          >← Tài liệu của tôi</a
+        >
+      </div>
+    </header>
+
+    <main class="container py-4" style="max-width: 720px">
+      <h1 id="page-title" class="h3 mb-3">Chia sẻ tài liệu mới</h1>
+
+      <div id="loading" class="text-center py-5">
+        <div class="spinner-border text-primary" role="status"></div>
+        <p class="mt-2 text-muted">Đang tải dữ liệu...</p>
+      </div>
+
+      <div id="message" class="alert alert-danger d-none" role="alert">
+        <p id="message-text" class="mb-3"></p>
+        <a
+          href="../my-link/my-link.html"
+          class="btn btn-outline-secondary btn-sm"
+          >Quay lại danh sách</a
+        >
+      </div>
+
+      <div id="form-card" class="card shadow-sm p-4 d-none">
+        <form id="link-form" novalidate>
+          <div class="mb-3">
+            <label for="title" class="form-label"
+              >Tiêu đề <span class="text-danger">*</span></label
+            >
+            <input
+              type="text"
+              id="title"
+              class="form-control"
+              maxlength="150"
+              placeholder="VD: Tự học HTML & CSS cơ bản"
+            />
+            <div id="title-feedback" class="invalid-feedback"></div>
+          </div>
+
+          <div class="mb-3">
+            <label for="url" class="form-label"
+              >Đường dẫn gốc (URL) <span class="text-danger">*</span></label
+            >
+            <input
+              type="text"
+              id="url"
+              class="form-control"
+              inputmode="url"
+              placeholder="https://..."
+            />
+            <div id="url-feedback" class="invalid-feedback"></div>
+          </div>
+
+          <div class="mb-3">
+            <label for="category" class="form-label"
+              >Môn học <span class="text-danger">*</span></label
+            >
+            <select id="category" class="form-select">
+              <option value="">-- Chọn môn học --</option>
+              <option value="Lập trình Web">Lập trình Web</option>
+              <option value="Cơ sở dữ liệu">Cơ sở dữ liệu</option>
+              <option value="Mạng máy tính">Mạng máy tính</option>
+              <option value="Cấu trúc dữ liệu">Cấu trúc dữ liệu</option>
+              <option value="Công cụ & Git">Công cụ &amp; Git</option>
+            </select>
+            <div id="category-feedback" class="invalid-feedback"></div>
+          </div>
+
+          <div class="mb-3">
+            <label for="resourceType" class="form-label"
+              >Loại tài liệu <span class="text-danger">*</span></label
+            >
+            <select id="resourceType" class="form-select">
+              <option value="">-- Chọn loại tài liệu --</option>
+              <option value="Video">Video</option>
+              <option value="PDF / Slide">PDF / Slide</option>
+              <option value="GitHub">GitHub</option>
+              <option value="Bài viết">Bài viết</option>
+            </select>
+            <div id="resourceType-feedback" class="invalid-feedback"></div>
+          </div>
+
+          <div class="mb-3">
+            <label for="description" class="form-label">Mô tả</label>
+            <textarea
+              id="description"
+              class="form-control"
+              rows="4"
+              maxlength="1000"
+              placeholder="Tài liệu này nói về gì, phù hợp với ai..."
+            ></textarea>
+          </div>
+
+          <div
+            id="form-error"
+            class="alert alert-danger d-none"
+            role="alert"
+          ></div>
+          <div
+            id="form-success"
+            class="alert alert-success d-none"
+            role="status"
+          ></div>
+
+          <div class="d-flex flex-wrap justify-content-end gap-2">
+            <a href="../my-link/my-link.html" class="btn btn-outline-secondary"
+              >Hủy</a
+            >
+            <button type="submit" id="submit" class="btn btn-primary">
+              Chia sẻ tài liệu
+            </button>
+          </div>
+        </form>
+      </div>
+    </main>
+
+    <script type="module" src="linkform.js"></script>
+  </body>
+</html>
