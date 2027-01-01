@@ -46,8 +46,6 @@ Cả nhóm thống nhất dùng đúng tên collection và tên trường dướ
 
 ## 3. Công việc chi tiết
 
-Đánh dấu `[x]` khi hoàn thành.
-
 ### Thành viên 1: Khám phá, Tủ lưu trữ & Giao diện chung
 
 > **Lợi thế:** Tái sử dụng cùng một mẫu thẻ tài liệu (Card CSS) cho `links.html`, `favorites.html` và `index.html` nên tiết kiệm đáng kể thời gian dựng giao diện.
@@ -158,20 +156,3 @@ Cả nhóm thống nhất dùng đúng tên collection và tên trường dướ
   - Khởi tạo dự án Firebase, viết `js/firebase-config.js` và hàm cập nhật nút **Đăng nhập / Đăng xuất** trên thanh điều hướng cho cả 9 trang.
 - [ ] **Việc dễ: Giao diện đăng nhập**
   - Khung căn giữa gồm Email, Mật khẩu, nút ẩn/hiện mật khẩu và đường dẫn sang `register.html`.
-
-## 4. Lộ trình thực hiện
-
-Phần trên xếp từ **Khó → Dễ** để thấy trọng số từng trang. Khi code thực tế, cả 3 thành viên nên làm ngược lại, **Dễ → Trung bình → Khó**, để có sẵn khung CSS, cấu hình Firebase và dữ liệu mẫu ngay từ ngày thứ 2.
-
-| Giai đoạn                                     | Công việc đồng thời                                                                                                                                                          | Mốc kiểm tra                                                                       |
-| --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| **1.** Nền tảng & Trang Dễ (2 ngày đầu)       | **TV3:** `js/firebase-config.js` + `login.html`<br>**TV1:** `css/global.css` (Navbar/Footer) + `index.html`<br>**TV2:** `register.html` + nhập 10–12 bản ghi mẫu vào `links` | Có sẵn khung giao diện, tài khoản đăng nhập thật và dữ liệu mẫu trên Firestore     |
-| **2.** Trang Trung bình (3–4 ngày giữa)       | **TV1:** `favorites.html`<br>**TV2:** `profile.html`<br>**TV3:** `my-links.html`                                                                                             | Hoàn thiện luồng cá nhân hóa theo `currentUser.uid`                                |
-| **3.** Trang Khó & Ghép luồng (4–5 ngày cuối) | **TV1:** bộ lọc kết hợp trên `links.html`<br>**TV2:** Ghim & Bình luận trên `link-detail.html`<br>**TV3:** 2 chế độ Thêm/Sửa trên `link-form.html`                           | Nối thông suốt 9 trang; kiểm thử chéo Desktop (`>= 1024px`) và Mobile (`<= 480px`) |
-
-## 5. Checklist trước khi nộp
-
-- [ ] **Đủ tỷ lệ xử lý JS/Firebase:** cả 3 trang của mỗi thành viên đều có xử lý JavaScript / truy vấn Firestore thực chất (vượt mức tối thiểu 2/3 trang theo quy định chống chia việc đối phó).
-- [ ] **Tổ chức thư mục:** tách rõ `css/`, `js/`, `assets/`; cả 9 trang dùng chung `css/global.css` và `js/firebase-config.js`, không copy-paste cấu hình.
-- [ ] **Responsive 2 màn hình:** kiểm tra bằng DevTools trên Desktop (`>= 1024px`) và Mobile (`<= 480px`); không vỡ khung, `my-links.html` không tràn ngang trên điện thoại.
-- [ ] **Bảo mật & Dữ liệu mẫu:** đã bật Firebase Security Rules (chỉ sửa/xóa được bài có `userId` trùng `uid` đăng nhập), không lộ khóa nhạy cảm có tính phí, có sẵn 10–15 tài liệu mẫu.
