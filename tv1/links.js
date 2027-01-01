@@ -1,5 +1,5 @@
 import { db } from "../js/firebase-config.js";
-import { collection, query, orderBy, getDocs } from "https://www.gstatic.com/firebasejs/12.12.0/firebase-firestore.js";
+import { collection, query, orderBy, getDocs } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 import { taoThe } from "./dung-chung.js";
 import { duLieuMau } from "./du-lieu-mau.js";
 

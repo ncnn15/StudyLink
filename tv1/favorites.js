@@ -1,6 +1,6 @@
 import { auth, db } from "../js/firebase-config.js";
-import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.12.0/firebase-auth.js";
-import { collection, query, where, getDocs, doc, deleteDoc } from "https://www.gstatic.com/firebasejs/12.12.0/firebase-firestore.js";
+import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+import { collection, query, where, getDocs, doc, deleteDoc } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
 import { taoThe } from "./dung-chung.js";
 import { duLieuMau } from "./du-lieu-mau.js";
 
@@ -82,7 +82,7 @@ if (chuaCoFirebase) {
 } else {
     onAuthStateChanged(auth, function (user) {
         if (!user) {
-            location.href = "../tv3/log/login.html";
+            location.href = "../tv3/login/login.html";
             return;
         }
         uid = user.uid;
