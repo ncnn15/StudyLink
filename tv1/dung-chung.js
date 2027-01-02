@@ -6,7 +6,7 @@ export function taoThe(id, link, goc, nutThem = "") {
             <span class="badge bg-secondary">${link.resourceType}</span>
         </div>
         <h5>${link.title}</h5>
-        <p class="small text-muted">${link.description}</p>
+        <p class="small text-muted">${link.description || ""}</p>
         <div class="mt-auto">
             <a class="btn btn-chinh btn-sm" href="${link.url}" target="_blank">Mở link</a>
             <a class="btn btn-outline-secondary btn-sm" href="${goc}link-detail.html?id=${id}">Xem chi tiết</a>
