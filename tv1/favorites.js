@@ -1,7 +1,7 @@
 import { auth, db } from "../js/firebase-config.js";
 import { onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
 import { collection, query, where, getDocs, doc, deleteDoc } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
-import { taoThe } from "./dung-chung.js";
+import { taoThe, thoatHTML } from "./dung-chung.js";
 import { duLieuMau } from "./du-lieu-mau.js";
 
 let oMon = document.getElementById("mon-hoc");
@@ -24,7 +24,7 @@ function hienThi() {
         let item = daGhim[i];
         if (mon !== "" && item.category !== mon) continue;
 
-        let nut = `<button type="button" class="btn btn-outline-danger btn-sm nut-bo-ghim" data-id="${item.linkId}">Bỏ ghim</button>`;
+        let nut = `<button type="button" class="btn btn-outline-danger btn-sm nut-bo-ghim" data-id="${thoatHTML(item.linkId)}">Bỏ ghim</button>`;
         html += taoThe(item.linkId, item, "../", nut);
         dem++;
     }
