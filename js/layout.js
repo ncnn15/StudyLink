@@ -4,7 +4,8 @@ document.getElementById("navbar").innerHTML = `
 <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom">
     <div class="container">
         <a class="navbar-brand" href="${goc}index.html">
-            <img class="logo" src="https://cms.tlu.edu.vn/wp-content/uploads/2026/10/Logo-Truong-1.webp" alt="Đại học Thủy Lợi">
+            <img class="logo" src="https://cms.tlu.edu.vn/wp-content/uploads/2026/10/Logo-Truong-1.webp" alt="Đại học Thủy Lợi"
+                onerror="this.onerror=null; this.src='${goc}tv3/login/pic/logo-small.png'">
             <span class="ms-2 fs-6 fw-bold">StudyLink Hub</span>
         </a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
@@ -16,7 +17,7 @@ document.getElementById("navbar").innerHTML = `
                 <li class="nav-item"><a class="nav-link" href="${goc}tv1/links.html">Kho tài liệu</a></li>
                 <li class="nav-item"><a class="nav-link" href="${goc}tv1/favorites.html">Đã ghim</a></li>
                 <li class="nav-item"><a class="nav-link" href="${goc}tv3/my-link/my-link.html">Tài liệu của tôi</a></li>
-                <li class="nav-item"><a class="nav-link" href="${goc}profile.html">Hồ sơ</a></li>
+                <li class="nav-item"><a class="nav-link" href="${goc}tv2/profile.html">Hồ sơ</a></li>
             </ul>
             <a id="nut-dang-nhap" class="btn btn-chinh btn-sm" href="${goc}tv3/login/login.html">Đăng nhập</a>
         </div>
