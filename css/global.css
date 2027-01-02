@@ -45,6 +45,8 @@ main {
     border: 1px solid #dddddd;
     border-radius: 6px;
     padding: 12px;
+    min-width: 0;
+    overflow-wrap: anywhere;
     display: flex;
     flex-direction: column;
 }
